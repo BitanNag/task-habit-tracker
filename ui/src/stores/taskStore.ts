@@ -43,5 +43,48 @@ export const useTaskStore = defineStore("taskStore", {
         this.loading = false;
       }
     },
+
+    async addTask(newTask: { title: string; description?: string }) {
+      this.loading = true;
+      this.error = null;
+      try {
+        const response = await apiClient.post("/tasks/", newTask);
+        this.tasks.push(response.data);
+      } catch (e) {
+        this.error = "Failed to add task.";
+        console.error(e);
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async updateTask(updatedTask: Task) {
+      this.loading = true;
+      this.error = null;
+      try {
+        const response = await apiClient.put(`/tasks/${updatedTask.id}/`, updatedTask);
+        const index = this.tasks.findIndex((task) => task.id === updatedTask.id);
+        if (index !== -1) this.tasks[index] = response.data;
+      } catch (e) {
+        this.error = "Failed to update task.";
+        console.error(e);
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async deleteTask(taskId: number) {
+      this.loading = true;
+      this.error = null;
+      try {
+        await apiClient.delete(`/tasks/${taskId}/`);
+        this.tasks = this.tasks.filter((task) => task.id !== taskId);
+      } catch (e) {
+        this.error = "Failed to delete task.";
+        console.error(e);
+      } finally {
+        this.loading = false;
+      }
+    },
   },
 });
