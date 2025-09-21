@@ -1,10 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AppLayout from "./layouts/AppLayout.vue";
+</script>
 
 <template>
-  <div>
-    <h1>Personal Task and Habit Tracker</h1>
-    <router-view></router-view>
-  </div>
+  <AppLayout />
 </template>
 
-<style scoped></style>
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+}
+</style>

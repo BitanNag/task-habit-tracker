@@ -14,8 +14,6 @@ onMounted(() => {
 
 function handleAddTask() {
   if (newTaskTitle.value.trim() !== "") {
-    console.log("Adding task:", newTaskTitle.value);
-
     taskStore.addTask({ title: newTaskTitle.value });
     newTaskTitle.value = "";
   }

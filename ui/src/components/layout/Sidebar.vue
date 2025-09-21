@@ -1,0 +1,144 @@
+<script setup lang="ts">
+import { RouterLink } from "vue-router";
+</script>
+
+<template>
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">✓</div>
+      <span>TaskHabit</span>
+    </div>
+
+    <nav class="nav-section">
+      <RouterLink to="/" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </RouterLink>
+      <RouterLink to="/tasks" class="nav-item">
+        <span class="nav-icon">✓</span>
+        <span>My tasks</span>
+      </RouterLink>
+      <RouterLink to="/habits" class="nav-item">
+        <span class="nav-icon">🎯</span>
+        <span>Habits</span>
+      </RouterLink>
+      <RouterLink to="/calendar" class="nav-item">
+        <span class="nav-icon">📅</span>
+        <span>Calendar</span>
+      </RouterLink>
+    </nav>
+
+    <div class="user-section">
+      <div class="user-profile">
+        <div class="user-avatar">JD</div>
+        <div>
+          <div class="user-name">John Doe</div>
+          <div class="user-plan">Free Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</template>
+
+<style scoped>
+.sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  flex-shrink: 0; /* Prevents the sidebar from shrinking */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 30px;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #4a4a4a;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.nav-item:hover {
+  background: #f5f5f5;
+}
+
+/* Style for the active route link */
+.nav-item.router-link-exact-active {
+  background: #f0f0f0;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 1.2em;
+}
+
+.user-section {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+.user-plan {
+  font-size: 12px;
+  color: #999;
+}
+</style>
