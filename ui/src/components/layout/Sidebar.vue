@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
+import { ICONS } from "@/core/icons";
 </script>
 
 <template>
@@ -11,19 +12,19 @@ import { RouterLink } from "vue-router";
 
     <nav class="nav-section">
       <RouterLink to="/" class="nav-item">
-        <span class="nav-icon">📊</span>
+        <span class="nav-icon">{{ ICONS.DASHBOARD }}</span>
         <span>Dashboard</span>
       </RouterLink>
       <RouterLink to="/tasks" class="nav-item">
-        <span class="nav-icon">✓</span>
+        <span class="nav-icon">{{ ICONS.TASKS }}</span>
         <span>My tasks</span>
       </RouterLink>
       <RouterLink to="/habits" class="nav-item">
-        <span class="nav-icon">🎯</span>
+        <span class="nav-icon">{{ ICONS.HABITS }}</span>
         <span>Habits</span>
       </RouterLink>
       <RouterLink to="/calendar" class="nav-item">
-        <span class="nav-icon">📅</span>
+        <span class="nav-icon">{{ ICONS.CALENDAR }}</span>
         <span>Calendar</span>
       </RouterLink>
     </nav>
