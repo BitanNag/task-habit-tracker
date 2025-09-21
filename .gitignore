@@ -1,0 +1,30 @@
+# --- Python / Django ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+/venv/
+.env
+
+# Folder for collected static files
+/static/
+
+# Folder for user-uploaded media files
+/media/
+
+
+# --- Node / Vue ---
+node_modules/
+/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env*
+!.env.example
+
+
+# --- OS / Editor specific ---
+.DS_Store
+.vscode/
+.idea/
