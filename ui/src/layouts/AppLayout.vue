@@ -4,6 +4,7 @@ import { useUiStore } from "@/stores/uiStore";
 import Sidebar from "@/components/layout/Sidebar.vue";
 import Header from "@/components/layout/Header.vue";
 import MobileBottomNav from "@/components/layout/MobileBottomNav.vue";
+import AddTaskModal from "@/components/common/AddTaskModal.vue";
 
 const uiStore = useUiStore();
 const { isSidebarOpen } = storeToRefs(uiStore);
@@ -31,6 +32,7 @@ const { isSidebarOpen } = storeToRefs(uiStore);
       </div>
     </main>
     <MobileBottomNav />
+    <AddTaskModal />
   </div>
 </template>
 
@@ -130,7 +132,7 @@ const { isSidebarOpen } = storeToRefs(uiStore);
 
 @media (max-width: 768px) {
   .mobile-menu-toggle {
-    display: flex; /* Overwritten to be visible and centered on mobile */
+    display: flex;
     align-items: center;
     justify-content: center;
   }

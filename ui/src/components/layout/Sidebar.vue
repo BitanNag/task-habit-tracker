@@ -3,6 +3,7 @@ import { RouterLink } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useUiStore } from "@/stores/uiStore";
 import { ICONS } from "@/core/icons";
+import BaseButton from "../common/BaseButton.vue"; // 1. Import BaseButton
 
 const uiStore = useUiStore();
 const { isSidebarOpen } = storeToRefs(uiStore);
@@ -14,6 +15,10 @@ const { isSidebarOpen } = storeToRefs(uiStore);
       <div class="logo-icon">✓</div>
       <span>TaskHabit</span>
     </div>
+
+    <BaseButton @click="uiStore.openAddTaskModal" variant="accent" class="new-task-btn">
+      + New task
+    </BaseButton>
 
     <nav class="nav-section">
       <RouterLink to="/" class="nav-item">
@@ -57,6 +62,13 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   flex-shrink: 0;
   height: 100vh;
   overflow-y: auto;
+}
+
+.new-task-btn {
+  margin-bottom: 25px;
+  gap: 5px;
+  justify-content: center;
+  width: 100%;
 }
 
 .logo {
@@ -118,7 +130,7 @@ const { isSidebarOpen } = storeToRefs(uiStore);
 .user-section {
   padding-top: 20px;
   border-top: 1px solid #e5e5e5;
-  margin-top: 20px;
+  margin-top: auto;
 }
 
 .user-profile {

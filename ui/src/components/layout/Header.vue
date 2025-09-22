@@ -2,8 +2,11 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { ICONS } from "@/core/icons";
+import BaseButton from "../common/BaseButton.vue";
+import { useUiStore } from "@/stores/uiStore"; // 1. Import uiStore
 
 const route = useRoute();
+const uiStore = useUiStore();
 const isTasksPage = computed(() => route.name === "Tasks");
 </script>
 
@@ -11,9 +14,9 @@ const isTasksPage = computed(() => route.name === "Tasks");
   <header class="content-header">
     <h1 class="page-title">{{ route.name }}</h1>
     <div class="header-actions">
-      <div v-if="isTasksPage">
-        <button class="btn btn-primary">+ Add Task</button>
-      </div>
+      <BaseButton v-if="isTasksPage" variant="primary" @click="uiStore.openAddTaskModal">
+        + Add Task
+      </BaseButton>
       <div v-else class="default-actions">
         <button class="icon-btn">{{ ICONS.NOTIFICATIONS }}</button>
         <button class="icon-btn">{{ ICONS.SETTINGS }}</button>
@@ -67,25 +70,6 @@ const isTasksPage = computed(() => route.name === "Tasks");
 
 .icon-btn:hover {
   background: #f5f5f5;
-}
-
-.btn {
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: none;
-}
-
-.btn-primary {
-  background: #667eea;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #5a67d8;
 }
 
 @media (max-width: 768px) {
