@@ -10,5 +10,5 @@ class TaskViewSet(viewsets.ModelViewSet):
     `partial_update()`, `destroy()` and `list()` actions.
     """
 
-    queryset = Task.objects.all()
+    queryset = Task.objects.all().order_by("due_date")
     serializer_class = TaskSerializer

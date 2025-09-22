@@ -1,4 +1,6 @@
 export const ICONS = {
+  NOTIFICATIONS: "🔔",
+  SETTINGS: "⚙️",
   DASHBOARD: "📊",
   TASKS: "✓",
   HABITS: "🎯",
@@ -7,4 +9,5 @@ export const ICONS = {
   STREAK: "🔥",
   PARTY: "🎉",
   NOTE: "📝",
+  SEARCH: "🔎",
 };

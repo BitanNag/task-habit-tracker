@@ -2,9 +2,24 @@ from django.db import models
 
 
 class Task(models.Model):
+    PRIORITY_CHOICES = [
+        ("L", "Low"),
+        ("M", "Medium"),
+        ("H", "High"),
+    ]
+    CATEGORY_CHOICES = [
+        ("WK", "Work"),
+        ("PS", "Personal"),
+        ("HL", "Health"),
+        ("LR", "Learning"),
+    ]
+
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     completed = models.BooleanField(default=False)
+    due_date = models.DateTimeField(null=True, blank=True)
+    priority = models.CharField(max_length=1, choices=PRIORITY_CHOICES, default="M")
+    category = models.CharField(max_length=2, choices=CATEGORY_CHOICES, default="PS")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -1,11 +1,23 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { ICONS } from "@/core/icons";
+
+const route = useRoute();
+const isTasksPage = computed(() => route.name === "Tasks");
+</script>
 
 <template>
   <header class="content-header">
-    <h1 class="page-title">Dashboard</h1>
+    <h1 class="page-title">{{ route.name }}</h1>
     <div class="header-actions">
-      <button class="icon-btn">🔔</button>
-      <button class="icon-btn">⚙️</button>
+      <div v-if="isTasksPage">
+        <button class="btn btn-primary">+ Add Task</button>
+      </div>
+      <div v-else class="default-actions">
+        <button class="icon-btn">{{ ICONS.NOTIFICATIONS }}</button>
+        <button class="icon-btn">{{ ICONS.SETTINGS }}</button>
+      </div>
     </div>
   </header>
 </template>
@@ -18,7 +30,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-shrink: 0; /* Prevents header from shrinking */
+  flex-shrink: 0;
 }
 
 .page-title {
@@ -26,9 +38,15 @@
   font-weight: 600;
   color: #1a1a1a;
   margin: 0;
+  text-transform: capitalize;
 }
 
 .header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.default-actions {
   display: flex;
   gap: 12px;
 }
@@ -50,6 +68,26 @@
 .icon-btn:hover {
   background: #f5f5f5;
 }
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: #667eea;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #5a67d8;
+}
+
 @media (max-width: 768px) {
   .content-header {
     padding: 60px 20px 20px 20px;
