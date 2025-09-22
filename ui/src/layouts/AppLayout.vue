@@ -1,10 +1,30 @@
 <script setup lang="ts">
-import Sidebar from "../components/layout/Sidebar.vue";
-import Header from "../components/layout/Header.vue";
+import { storeToRefs } from "pinia";
+import { useUiStore } from "@/stores/uiStore";
+import Sidebar from "@/components/layout/Sidebar.vue";
+import Header from "@/components/layout/Header.vue";
+import MobileBottomNav from "@/components/layout/MobileBottomNav.vue";
+
+const uiStore = useUiStore();
+const { isSidebarOpen } = storeToRefs(uiStore);
 </script>
 
 <template>
   <div class="app-layout">
+    <button
+      class="mobile-menu-toggle"
+      :class="{ active: isSidebarOpen }"
+      @click="uiStore.toggleSidebar"
+    >
+      <span></span>
+    </button>
+
+    <div
+      class="sidebar-overlay"
+      :class="{ active: isSidebarOpen }"
+      @click="uiStore.closeSidebar"
+    ></div>
+
     <Sidebar />
     <main class="main-content">
       <Header />
@@ -12,13 +32,14 @@ import Header from "../components/layout/Header.vue";
         <router-view />
       </div>
     </main>
+    <MobileBottomNav />
   </div>
 </template>
 
 <style scoped>
 .app-layout {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
   background-color: #faf9f8;
 }
 
@@ -27,9 +48,107 @@ import Header from "../components/layout/Header.vue";
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  min-width: 0; /* Prevents content from overflowing on flex items */
 }
 
 .page-content {
   padding: 2rem;
+}
+
+/* --- Responsive Additions --- */
+
+.mobile-menu-toggle {
+  display: none; /* Hidden by default */
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #1a1a1a;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.mobile-menu-toggle span::before,
+.mobile-menu-toggle span::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: #1a1a1a;
+  transition: all 0.3s;
+}
+
+.mobile-menu-toggle span::before {
+  top: -6px;
+}
+
+.mobile-menu-toggle span::after {
+  bottom: -6px;
+}
+
+.mobile-menu-toggle.active span {
+  background: transparent;
+}
+
+.mobile-menu-toggle.active span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.mobile-menu-toggle.active span::after {
+  bottom: 0;
+  transform: rotate(-45deg);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+}
+
+/* Media Query for mobile devices */
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .main-content {
+    padding-bottom: 70px;
+  }
+
+  .page-content {
+    padding: 1rem;
+    padding-top: 60px; /* Add padding to avoid content hiding behind fixed header */
+  }
 }
 </style>

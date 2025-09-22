@@ -6,4 +6,5 @@ export const ICONS = {
   COMPLETION: "📊",
   STREAK: "🔥",
   PARTY: "🎉",
+  NOTE: "📝",
 };

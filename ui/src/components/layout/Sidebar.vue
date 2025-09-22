@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
+import { storeToRefs } from "pinia";
+import { useUiStore } from "@/stores/uiStore"; // Import the ui store
 import { ICONS } from "@/core/icons";
+
+const uiStore = useUiStore();
+const { isSidebarOpen } = storeToRefs(uiStore);
 </script>
 
 <template>
-  <aside class="sidebar">
+  <aside class="sidebar" :class="{ active: isSidebarOpen }">
     <div class="logo">
       <div class="logo-icon">✓</div>
       <span>TaskHabit</span>
@@ -141,5 +146,21 @@ import { ICONS } from "@/core/icons";
 .user-plan {
   font-size: 12px;
   color: #999;
+}
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: translateX(-100%);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
 }
 </style>

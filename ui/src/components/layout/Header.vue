@@ -50,4 +50,9 @@
 .icon-btn:hover {
   background: #f5f5f5;
 }
+@media (max-width: 768px) {
+  .content-header {
+    padding: 60px 20px 20px 20px;
+  }
+}
 </style>
