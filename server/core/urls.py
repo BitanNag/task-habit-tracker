@@ -1,13 +1,10 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from .views import (
-    HabitLogViewSet,
-    HabitViewSet,
-    TaskViewSet,
-    TimeLogViewSet,
-    dashboard_stats,
-)
+from .modules.habits.views import HabitLogViewSet, HabitViewSet
+from .modules.tasks.views import TaskViewSet
+from .modules.timelogs.views import TimeLogViewSet
+from .views import dashboard_stats
 
 # Create a router and register viewsets with it.
 router = DefaultRouter()

@@ -1,56 +1,12 @@
 from django.utils import timezone
-from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .models import Habit, HabitLog, Task, TimeLog
-from .serializers import (
-    HabitLogSerializer,
-    HabitSerializer,
-    TaskSerializer,
-    TimeLogSerializer,
-)
-
-# Create your views here.
+# Import models from their new locations
+from .modules.tasks.models import Task
 
 
-class TaskViewSet(viewsets.ModelViewSet):
-    """
-    A viewset that provides default `create()`, `retrieve()`, `update()`,
-    `partial_update()`, `destroy()` and `list()` actions.
-    """
-
-    queryset = Task.objects.all()
-    serializer_class = TaskSerializer
-
-
-class HabitViewSet(viewsets.ModelViewSet):
-    """
-    A viewset for viewing and editing habit instances.
-    """
-
-    queryset = Habit.objects.all()
-    serializer_class = HabitSerializer
-
-
-class HabitLogViewSet(viewsets.ModelViewSet):
-    """
-    A viewset for viewing and editing habit logs.
-    """
-
-    queryset = HabitLog.objects.all()
-    serializer_class = HabitLogSerializer
-
-
-class TimeLogViewSet(viewsets.ModelViewSet):
-    """
-    A viewset for viewing and editing time logs for tasks.
-    """
-
-    queryset = TimeLog.objects.all()
-    serializer_class = TimeLogSerializer
-
-
+# The dashboard_stats view is a cross-feature view, so it stays in this "general" core views file.
 @api_view(["GET"])
 def dashboard_stats(request):
     """

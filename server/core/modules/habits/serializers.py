@@ -1,12 +1,6 @@
 from rest_framework import serializers
 
-from .models import Habit, HabitLog, Task, TimeLog
-
-
-class TaskSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Task
-        fields = "__all__"
+from .models import Habit, HabitLog
 
 
 class HabitLogSerializer(serializers.ModelSerializer):
@@ -22,9 +16,3 @@ class HabitSerializer(serializers.ModelSerializer):
     class Meta:
         model = Habit
         fields = ["id", "title", "description", "created_at", "logs"]
-
-
-class TimeLogSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = TimeLog
-        fields = ["id", "task", "start_time", "end_time", "duration"]
