@@ -17,7 +17,7 @@ const incompleteTasks = computed(() => {
   <div class="widget">
     <div class="widget-title">
       <span>Today's Tasks</span>
-      <span class="widget-link">View all →</span>
+      <RouterLink to="/tasks" class="widget-link">View all →</RouterLink>
     </div>
 
     <div class="task-list" v-if="incompleteTasks.length > 0">
@@ -58,6 +58,7 @@ const incompleteTasks = computed(() => {
   color: #667eea;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .task-item {

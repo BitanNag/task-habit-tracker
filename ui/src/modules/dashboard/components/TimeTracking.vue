@@ -31,7 +31,7 @@ onMounted(() => {
   <div class="widget">
     <div class="widget-title">
       <span>Time Tracking</span>
-      <span class="widget-link">See details →</span>
+      <RouterLink to="/tasks" class="widget-link">See details →</RouterLink>
     </div>
     <div v-if="loading">Loading...</div>
     <div v-else-if="error">{{ error }}</div>
@@ -74,6 +74,7 @@ onMounted(() => {
   color: #667eea;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
 }
 .time-tracking-item {
   display: flex;

@@ -16,7 +16,7 @@ onMounted(() => {
   <div class="widget">
     <div class="widget-title">
       <span>Today's Habits</span>
-      <span class="widget-link">Manage habits →</span>
+      <RouterLink to="/habits" class="widget-link">Manage habits →</RouterLink>
     </div>
     <div v-if="loading">Loading...</div>
     <div v-else-if="error">{{ error }}</div>
@@ -56,6 +56,7 @@ onMounted(() => {
   color: #667eea;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
 }
 .habits-grid {
   display: grid;
