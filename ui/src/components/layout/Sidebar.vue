@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
 import { storeToRefs } from "pinia";
-import { useUiStore } from "@/stores/uiStore"; // Import the ui store
+import { useUiStore } from "@/stores/uiStore";
 import { ICONS } from "@/core/icons";
 
 const uiStore = useUiStore();
@@ -54,7 +54,9 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   display: flex;
   flex-direction: column;
   padding: 20px;
-  flex-shrink: 0; /* Prevents the sidebar from shrinking */
+  flex-shrink: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
 .logo {
@@ -101,7 +103,6 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   background: #f5f5f5;
 }
 
-/* Style for the active route link */
 .nav-item.router-link-exact-active {
   background: #f0f0f0;
   color: #1a1a1a;
@@ -115,9 +116,9 @@ const { isSidebarOpen } = storeToRefs(uiStore);
 }
 
 .user-section {
-  margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid #e5e5e5;
+  margin-top: 20px;
 }
 
 .user-profile {
@@ -147,6 +148,7 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   font-size: 12px;
   color: #999;
 }
+
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
@@ -161,6 +163,12 @@ const { isSidebarOpen } = storeToRefs(uiStore);
 
   .sidebar.active {
     transform: translateX(0);
+  }
+
+  .logo {
+    justify-content: center;
+    margin-bottom: 20px;
+    padding-top: 5px;
   }
 }
 </style>

@@ -18,13 +18,11 @@ const { isSidebarOpen } = storeToRefs(uiStore);
     >
       <span></span>
     </button>
-
     <div
       class="sidebar-overlay"
       :class="{ active: isSidebarOpen }"
       @click="uiStore.closeSidebar"
     ></div>
-
     <Sidebar />
     <main class="main-content">
       <Header />
@@ -48,17 +46,15 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  min-width: 0; /* Prevents content from overflowing on flex items */
+  min-width: 0;
 }
 
 .page-content {
   padding: 2rem;
 }
 
-/* --- Responsive Additions --- */
-
 .mobile-menu-toggle {
-  display: none; /* Hidden by default */
+  display: none;
   position: fixed;
   top: 20px;
   left: 20px;
@@ -68,14 +64,14 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   background: white;
   border: 1px solid #e5e5e5;
   border-radius: 8px;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .mobile-menu-toggle span {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 20px;
   height: 2px;
   background: #1a1a1a;
@@ -132,23 +128,21 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   opacity: 1;
 }
 
-/* Media Query for mobile devices */
 @media (max-width: 768px) {
   .mobile-menu-toggle {
-    display: flex;
+    display: flex; /* Overwritten to be visible and centered on mobile */
+    align-items: center;
+    justify-content: center;
   }
-
   .sidebar-overlay {
     display: block;
   }
-
   .main-content {
     padding-bottom: 70px;
   }
-
   .page-content {
     padding: 1rem;
-    padding-top: 60px; /* Add padding to avoid content hiding behind fixed header */
+    padding-top: 60px;
   }
 }
 </style>
