@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { storeToRefs } from "pinia";
-import { useHabitStore } from "@/stores/habitStore";
+import { useHabitStore } from "@/modules/habits/stores/habitStore";
 import { ICONS } from "@/core/icons";
 
 const habitStore = useHabitStore();

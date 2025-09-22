@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, computed } from "vue";
 import { storeToRefs } from "pinia";
-import { useDashboardStore, type DashboardStats } from "@/stores/dashboardStore"; // Import the new store
+import { useDashboardStore, type DashboardStats } from "./stores/dashboardStore";
 import StatCard from "./components/StatCard.vue";
 import TodaysTasks from "./components/TodaysTasks.vue";
 import TodaysHabits from "./components/TodaysHabits.vue";

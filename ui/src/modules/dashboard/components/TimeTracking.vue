@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, computed } from "vue";
 import { storeToRefs } from "pinia";
-import { useTimeLogStore } from "@/stores/timelogStore";
-import { useTaskStore } from "@/stores/taskStore";
+import { useTimeLogStore } from "../stores/timelogStore";
+import { useTaskStore } from "@/modules/tasks/stores/taskStore";
 import { ICONS } from "@/core/icons";
 
 const timeLogStore = useTimeLogStore();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { Task } from "@/stores/taskStore";
+import type { Task } from "../stores/taskStore";
 
 const props = defineProps<{
   task: Task;

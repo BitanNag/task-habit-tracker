@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import apiClient from "../core/apiClient";
+import apiClient from "@/core/apiClient";
 
 export interface Task {
   id: number;

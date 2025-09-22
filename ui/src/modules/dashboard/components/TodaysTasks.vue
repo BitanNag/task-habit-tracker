@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { storeToRefs } from "pinia";
-import { useTaskStore } from "@/stores/taskStore";
+import { useTaskStore } from "@/modules/tasks/stores/taskStore";
 import { ICONS } from "@/core/icons";
 
 const taskStore = useTaskStore();
