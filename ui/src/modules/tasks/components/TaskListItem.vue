@@ -2,12 +2,15 @@
 import { computed } from "vue";
 import type { Task } from "../stores/taskStore";
 import { useTaskStore } from "../stores/taskStore";
+import { useUiStore } from "@/stores/uiStore";
+import { ICONS } from "@/core/icons";
 
 const props = defineProps<{
   task: Task;
 }>();
 
 const taskStore = useTaskStore();
+const uiStore = useUiStore();
 
 const priorityClass = computed(() => {
   switch (props.task.priority_display) {
@@ -36,7 +39,7 @@ const formattedDueDate = computed(() => {
     <div
       class="task-checkbox"
       :class="{ completed: task.completed }"
-      @click.stop="taskStore.toggleTaskStatus(task)"
+      @click.stop="taskStore.updateTask({ id: task.id, completed: !task.completed })"
     >
       <span v-if="task.completed">✓</span>
     </div>
@@ -48,6 +51,7 @@ const formattedDueDate = computed(() => {
         <span class="priority-indicator" :class="priorityClass">{{ task.priority_display }}</span>
       </div>
     </div>
+    <button class="edit-btn" @click.stop="uiStore.openTaskModal(task)">{{ ICONS.EDIT }}</button>
   </div>
 </template>
 
@@ -58,12 +62,27 @@ const formattedDueDate = computed(() => {
   gap: 16px;
   padding: 16px 8px;
   border-bottom: 1px solid #f0f0f0;
-  cursor: pointer;
   transition: background-color 0.2s;
 }
 
-.task-item:hover {
-  background-color: #fafafa;
+.edit-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0;
+  transition: all 0.2s;
+}
+
+.task-item:hover .edit-btn {
+  opacity: 1;
+}
+
+.edit-btn:hover {
+  background-color: #f0f0f0;
+  border-color: #e5e5e5;
 }
 
 .task-checkbox {
@@ -76,6 +95,7 @@ const formattedDueDate = computed(() => {
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
+  cursor: pointer;
 }
 
 .task-checkbox.completed {

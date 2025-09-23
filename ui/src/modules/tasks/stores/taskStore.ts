@@ -14,6 +14,7 @@ export interface Task {
 }
 
 export interface NewTaskPayload {
+  id?: number;
   title: string;
   description: string | null;
   due_date?: string | null;
@@ -22,6 +23,19 @@ export interface NewTaskPayload {
   tags?: string;
   set_reminder?: boolean;
   is_recurring?: boolean;
+}
+
+export interface UpdateTaskPayload {
+  id: number;
+  title?: string;
+  description?: string | null;
+  due_date?: string | null;
+  priority?: "H" | "M" | "L";
+  category?: "WK" | "PS" | "HL" | "LR";
+  tags?: string;
+  set_reminder?: boolean;
+  is_recurring?: boolean;
+  completed?: boolean;
 }
 
 type StatusFilter = "All" | "Active" | "Completed";
@@ -99,13 +113,16 @@ export const useTaskStore = defineStore("taskStore", {
       }
     },
 
-    async updateTask(updatedTask: Task) {
+    async updateTask(taskData: UpdateTaskPayload) {
       this.loading = true;
       this.error = null;
       try {
-        const response = await apiClient.put(`/tasks/${updatedTask.id}/`, updatedTask);
-        const index = this.tasks.findIndex((task) => task.id === updatedTask.id);
-        if (index !== -1) this.tasks[index] = response.data;
+        // Use PATCH for partial updates, which is more efficient
+        const response = await apiClient.patch<Task>(`/tasks/${taskData.id}/`, taskData);
+        const index = this.tasks.findIndex((task) => task.id === taskData.id);
+        if (index !== -1) {
+          this.tasks[index] = response.data;
+        }
       } catch (e) {
         this.error = "Failed to update task.";
         console.error(e);
@@ -125,21 +142,6 @@ export const useTaskStore = defineStore("taskStore", {
         console.error(e);
       } finally {
         this.loading = false;
-      }
-    },
-
-    async toggleTaskStatus(taskToUpdate: Task) {
-      const task = this.tasks.find((t) => t.id === taskToUpdate.id);
-      if (task) task.completed = !task.completed;
-
-      try {
-        await apiClient.patch(`/tasks/${taskToUpdate.id}/`, {
-          completed: !taskToUpdate.completed,
-        });
-      } catch (e) {
-        this.error = "Failed to update task status.";
-        console.error(e);
-        if (task) task.completed = taskToUpdate.completed;
       }
     },
   },

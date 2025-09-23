@@ -10,4 +10,7 @@ export const ICONS = {
   PARTY: "🎉",
   NOTE: "📝",
   SEARCH: "🔎",
+  EDIT: "✏️",
+  DELETE: "🗑️",
+  CLOSE: "❌",
 };

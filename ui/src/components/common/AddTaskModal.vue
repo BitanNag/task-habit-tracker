@@ -1,19 +1,58 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, watch, computed } from "vue";
 import { storeToRefs } from "pinia";
 import { useUiStore } from "@/stores/uiStore";
-import { useTaskStore, type NewTaskPayload } from "@/modules/tasks/stores/taskStore";
+import {
+  useTaskStore,
+  type NewTaskPayload,
+  type UpdateTaskPayload,
+} from "@/modules/tasks/stores/taskStore";
 import BaseButton from "./BaseButton.vue";
 
 const uiStore = useUiStore();
 const taskStore = useTaskStore();
-const { isAddTaskModalOpen } = storeToRefs(uiStore);
+// Get taskToEdit from the store
+const { isAddTaskModalOpen, taskToEdit } = storeToRefs(uiStore);
 
-// Separate refs for date and time are required initially
-const dueDate = ref("");
-const dueTime = ref("");
+// A computed property to check if we are in "edit" mode
+const isEditMode = computed(() => !!taskToEdit.value);
 
-const getInitialState = (): Omit<NewTaskPayload, "due_date"> => ({
+const priorityMap = {
+  High: "H",
+  Medium: "M",
+  Low: "L",
+} as const;
+
+const categoryMap = {
+  Work: "WK",
+  Personal: "PS",
+  Health: "HL",
+  Learning: "LR",
+} as const;
+
+type PriorityValue = (typeof priorityMap)[keyof typeof priorityMap];
+
+type CategoryValue = (typeof categoryMap)[keyof typeof categoryMap];
+
+const getShortCode = (
+  value: string | undefined,
+  type: "priority" | "category"
+): PriorityValue | CategoryValue | "" => {
+  if (!value) return "";
+
+  if (type === "priority") {
+    const key = value as keyof typeof priorityMap;
+    return priorityMap[key] || "";
+  } else {
+    const key = value as keyof typeof categoryMap;
+    return categoryMap[key] || "";
+  }
+};
+
+const getInitialState = (): Omit<NewTaskPayload, "due_date"> & {
+  due_date_only: string;
+  due_time_only: string;
+} => ({
   title: "",
   description: "",
   priority: "M",
@@ -21,57 +60,99 @@ const getInitialState = (): Omit<NewTaskPayload, "due_date"> => ({
   tags: "",
   set_reminder: false,
   is_recurring: false,
+  due_date_only: "",
+  due_time_only: "",
 });
 
-const newTask = ref(getInitialState());
+const formState = ref(getInitialState());
 
-const handleAddTask = async () => {
-  if (!newTask.value.title) {
+const handleSubmit = async () => {
+  if (!formState.value.title) {
     alert("Title is required!");
     return;
   }
 
-  // Combines date and time only if both are set
-  let combinedDateTime: string | undefined;
-  if (dueDate.value) {
-    const time = dueTime.value || "00:00:00"; // Default to start of day if time is empty
-    combinedDateTime = new Date(`${dueDate.value}T${time}`).toISOString();
-  } else combinedDateTime = undefined; // No date, so send undefined
+  const combinedDateTime = formState.value.due_date_only
+    ? new Date(
+        `${formState.value.due_date_only}T${formState.value.due_time_only || "00:00:00"}`
+      ).toISOString()
+    : undefined;
 
-  await taskStore.addTask({
-    ...newTask.value,
-    due_date: combinedDateTime,
-  });
+  if (isEditMode.value && taskToEdit.value) {
+    const payload: UpdateTaskPayload = {
+      id: taskToEdit.value.id,
+      title: formState.value.title,
+      description: formState.value.description,
+      priority: formState.value.priority,
+      category: formState.value.category,
+      due_date: combinedDateTime,
+      tags: formState.value.tags,
+      set_reminder: formState.value.set_reminder,
+      is_recurring: formState.value.is_recurring,
+    };
+    await taskStore.updateTask(payload);
+  } else {
+    const payload: NewTaskPayload = {
+      title: formState.value.title,
+      description: formState.value.description,
+      priority: formState.value.priority,
+      category: formState.value.category,
+      due_date: combinedDateTime,
+      tags: formState.value.tags,
+      set_reminder: formState.value.set_reminder,
+      is_recurring: formState.value.is_recurring,
+    };
+    await taskStore.addTask(payload);
+  }
 
-  uiStore.closeAddTaskModal();
+  uiStore.closeTaskModal();
 };
 
 watch(isAddTaskModalOpen, (isOpen) => {
   if (isOpen) {
-    newTask.value = getInitialState();
-    dueDate.value = "";
-    dueTime.value = "";
+    if (isEditMode.value && taskToEdit.value) {
+      const [date = "", time = ""] = taskToEdit.value.due_date
+        ? taskToEdit.value.due_date.split("T")
+        : [];
+
+      formState.value = {
+        title: taskToEdit.value.title,
+        description: taskToEdit.value.description || "",
+        priority: getShortCode(taskToEdit.value.priority_display, "priority") as "H" | "M" | "L",
+        category: getShortCode(taskToEdit.value.category_display, "category") as
+          | "WK"
+          | "PS"
+          | "HL"
+          | "LR",
+        tags: "",
+        set_reminder: false,
+        is_recurring: false,
+        due_date_only: date,
+        due_time_only: time.substring(0, 5),
+      };
+    } else {
+      formState.value = getInitialState();
+    }
   }
 });
 </script>
 
 <template>
   <Transition name="fade">
-    <div v-if="isAddTaskModalOpen" class="modal-overlay" @click.self="uiStore.closeAddTaskModal">
-      <form class="modal-container" @submit.prevent="handleAddTask">
+    <div v-if="isAddTaskModalOpen" class="modal-overlay" @click.self="uiStore.closeTaskModal">
+      <form class="modal-container" @submit.prevent="handleSubmit">
         <div class="modal-header">
-          <h2 class="modal-title">Add New Task</h2>
-          <button type="button" class="close-btn" @click="uiStore.closeAddTaskModal">×</button>
+          <h2 class="modal-title">{{ isEditMode ? "Edit Task" : "Add New Task" }}</h2>
+          <button type="button" class="close-btn" @click="uiStore.closeTaskModal">×</button>
         </div>
         <div class="modal-body">
           <div class="form-group">
             <label class="form-label" for="task-title">Task Title</label>
             <input
               id="task-title"
-              v-model="newTask.title"
+              v-model="formState.title"
               type="text"
               class="form-input"
-              placeholder="e.g., Finish monthly reporting"
               required
             />
           </div>
@@ -79,28 +160,35 @@ watch(isAddTaskModalOpen, (isOpen) => {
             <label class="form-label" for="task-description">Description</label>
             <textarea
               id="task-description"
-              v-model="newTask.description"
+              v-model="formState.description"
               class="form-textarea"
-              placeholder="Add more details..."
               rows="3"
             ></textarea>
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="task-due-date">Due Date</label>
-              <input id="task-due-date" v-model="dueDate" type="date" class="form-input" />
+              <input
+                id="task-due-date"
+                v-model="formState.due_date_only"
+                type="date"
+                class="form-input"
+              />
             </div>
             <div class="form-group">
               <label class="form-label" for="task-due-time">Due Time</label>
-              <input id="task-due-time" v-model="dueTime" type="time" class="form-input" />
+              <input
+                id="task-due-time"
+                v-model="formState.due_time_only"
+                type="time"
+                class="form-input"
+              />
             </div>
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="task-priority">Priority</label>
-              <select id="task-priority" v-model="newTask.priority" class="form-input">
+              <select id="task-priority" v-model="formState.priority" class="form-input">
                 <option value="L">Low</option>
                 <option value="M">Medium</option>
                 <option value="H">High</option>
@@ -108,7 +196,7 @@ watch(isAddTaskModalOpen, (isOpen) => {
             </div>
             <div class="form-group">
               <label class="form-label" for="task-category">Category</label>
-              <select id="task-category" v-model="newTask.category" class="form-input">
+              <select id="task-category" v-model="formState.category" class="form-input">
                 <option value="WK">Work</option>
                 <option value="PS">Personal</option>
                 <option value="HL">Health</option>
@@ -116,34 +204,14 @@ watch(isAddTaskModalOpen, (isOpen) => {
               </select>
             </div>
           </div>
-
-          <div class="form-group">
-            <label class="form-label" for="task-tags">Tags</label>
-            <input
-              id="task-tags"
-              v-model="newTask.tags"
-              type="text"
-              class="form-input"
-              placeholder="Add tags separated by commas"
-            />
-          </div>
-
-          <div class="checkbox-group">
-            <label class="checkbox-label">
-              <input v-model="newTask.set_reminder" type="checkbox" class="form-checkbox" />
-              Set reminder
-            </label>
-            <label class="checkbox-label">
-              <input v-model="newTask.is_recurring" type="checkbox" class="form-checkbox" />
-              Recurring task
-            </label>
-          </div>
         </div>
         <div class="modal-footer">
-          <BaseButton type="button" variant="secondary" @click="uiStore.closeAddTaskModal">
+          <BaseButton type="button" variant="secondary" @click="uiStore.closeTaskModal">
             Cancel
           </BaseButton>
-          <BaseButton type="submit" variant="primary">Create Task</BaseButton>
+          <BaseButton type="submit" variant="primary">
+            {{ isEditMode ? "Save Changes" : "Create Task" }}
+          </BaseButton>
         </div>
       </form>
     </div>
