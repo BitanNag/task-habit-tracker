@@ -7,10 +7,21 @@ export interface Task {
   description: string | null;
   completed: boolean;
   due_date?: string | null;
-  priority: "High" | "Medium" | "Low";
-  category: "Work" | "Personal" | "Health" | "Learning";
+  priority_display: "High" | "Medium" | "Low";
+  category_display: "Work" | "Personal" | "Health" | "Learning";
   created_at: string;
   updated_at: string;
+}
+
+export interface NewTaskPayload {
+  title: string;
+  description: string | null;
+  due_date?: string | null;
+  priority: "H" | "M" | "L";
+  category: "WK" | "PS" | "HL" | "LR";
+  tags?: string;
+  set_reminder?: boolean;
+  is_recurring?: boolean;
 }
 
 type StatusFilter = "All" | "Active" | "Completed";
@@ -46,7 +57,7 @@ export const useTaskStore = defineStore("taskStore", {
           (state.statusFilter === "Active" && !task.completed);
 
         const categoryMatch =
-          state.categoryFilter === "All" || state.categoryFilter === task.category;
+          state.categoryFilter === "All" || state.categoryFilter === task.category_display;
 
         return statusMatch && categoryMatch;
       });
@@ -68,12 +79,12 @@ export const useTaskStore = defineStore("taskStore", {
       }
     },
 
-    async addTask(newTask: { title: string; description?: string }) {
+    async addTask(newTask: NewTaskPayload) {
       this.loading = true;
       this.error = null;
       try {
-        const response = await apiClient.post("/tasks/", newTask);
-        this.tasks.push(response.data);
+        const response = await apiClient.post<Task>("/tasks/", newTask);
+        this.tasks.unshift(response.data);
       } catch (e) {
         this.error = "Failed to add task.";
         console.error(e);
@@ -108,6 +119,21 @@ export const useTaskStore = defineStore("taskStore", {
         console.error(e);
       } finally {
         this.loading = false;
+      }
+    },
+
+    async toggleTaskStatus(taskToUpdate: Task) {
+      const task = this.tasks.find((t) => t.id === taskToUpdate.id);
+      if (task) task.completed = !task.completed;
+
+      try {
+        await apiClient.patch(`/tasks/${taskToUpdate.id}/`, {
+          completed: !taskToUpdate.completed,
+        });
+      } catch (e) {
+        this.error = "Failed to update task status.";
+        console.error(e);
+        if (task) task.completed = taskToUpdate.completed;
       }
     },
   },

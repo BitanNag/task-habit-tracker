@@ -20,6 +20,11 @@ class Task(models.Model):
     due_date = models.DateTimeField(null=True, blank=True)
     priority = models.CharField(max_length=1, choices=PRIORITY_CHOICES, default="M")
     category = models.CharField(max_length=2, choices=CATEGORY_CHOICES, default="PS")
+
+    tags = models.CharField(max_length=255, blank=True, null=True)
+    set_reminder = models.BooleanField(default=False)
+    is_recurring = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

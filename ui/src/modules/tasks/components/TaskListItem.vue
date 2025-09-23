@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { Task } from "../stores/taskStore";
+import { useTaskStore } from "../stores/taskStore";
 
 const props = defineProps<{
   task: Task;
 }>();
 
+const taskStore = useTaskStore();
+
 const priorityClass = computed(() => {
-  switch (props.task.priority) {
+  switch (props.task.priority_display) {
     case "High":
       return "priority-high";
     case "Medium":
@@ -30,15 +33,19 @@ const formattedDueDate = computed(() => {
 
 <template>
   <div class="task-item">
-    <div class="task-checkbox" :class="{ completed: task.completed }">
+    <div
+      class="task-checkbox"
+      :class="{ completed: task.completed }"
+      @click.stop="taskStore.toggleTaskStatus(task)"
+    >
       <span v-if="task.completed">✓</span>
     </div>
     <div class="task-content">
       <div class="task-title" :class="{ completed: task.completed }">{{ task.title }}</div>
       <div class="task-meta">
         <span v-if="task.due_date" class="task-due">Due {{ formattedDueDate }}</span>
-        <span class="task-category">{{ task.category }}</span>
-        <span class="priority-indicator" :class="priorityClass">{{ task.priority }}</span>
+        <span class="task-category">{{ task.category_display }}</span>
+        <span class="priority-indicator" :class="priorityClass">{{ task.priority_display }}</span>
       </div>
     </div>
   </div>
