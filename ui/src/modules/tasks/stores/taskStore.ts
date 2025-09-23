@@ -45,8 +45,14 @@ export const useTaskStore = defineStore("taskStore", {
   }),
 
   getters: {
-    incompleteTasks(): Task[] {
-      return this.tasks.filter((task) => !task.completed);
+    todaysIncompleteTasks(state): Task[] {
+      const today = new Date().toISOString().split("T")[0];
+      if (!today) return [];
+
+      return state.tasks.filter((task) => {
+        if (task.completed || !task.due_date) return false;
+        return task.due_date.startsWith(today);
+      });
     },
 
     filteredTasks(state): Task[] {

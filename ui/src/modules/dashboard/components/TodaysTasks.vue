@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { onMounted } from "vue";
+import { RouterLink } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useTaskStore } from "@/modules/tasks/stores/taskStore";
 import { ICONS } from "@/core/icons";
+import TaskListItem from "@/modules/tasks/components/TaskListItem.vue";
 
 const taskStore = useTaskStore();
 
-const { tasks } = storeToRefs(taskStore);
+const { todaysIncompleteTasks } = storeToRefs(taskStore);
 
-const incompleteTasks = computed(() => {
-  return tasks.value.filter((task) => !task.completed);
+onMounted(() => {
+  taskStore.fetchTasks();
 });
 </script>
 
@@ -20,17 +22,12 @@ const incompleteTasks = computed(() => {
       <RouterLink to="/tasks" class="widget-link">View all →</RouterLink>
     </div>
 
-    <div class="task-list" v-if="incompleteTasks.length > 0">
-      <div v-for="task in incompleteTasks" :key="task.id" class="task-item">
-        <div class="task-checkbox"></div>
-        <div class="task-content">
-          <div class="task-title">{{ task.title }}</div>
-        </div>
-      </div>
+    <div v-if="todaysIncompleteTasks.length > 0" class="task-list">
+      <TaskListItem v-for="task in todaysIncompleteTasks" :key="task.id" :task="task" />
     </div>
     <div v-else class="empty-state">
-      <p>{{ ICONS.PARTY }}</p>
-      <p>All tasks completed!</p>
+      <p class="empty-icon">{{ ICONS.PARTY }}</p>
+      <p>All tasks for today complete!</p>
     </div>
   </div>
 </template>
@@ -61,44 +58,14 @@ const incompleteTasks = computed(() => {
   text-decoration: none;
 }
 
-.task-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.task-item:last-child {
-  border-bottom: none;
-}
-
-.task-checkbox {
-  width: 20px;
-  height: 20px;
-  border: 2px solid #e5e5e5;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-
-.task-checkbox:hover {
-  border-color: #667eea;
-}
-
-.task-content {
-  flex: 1;
-}
-
-.task-title {
-  font-size: 14px;
-  color: #1a1a1a;
-}
-
 .empty-state {
   text-align: center;
   padding: 20px;
   color: #999;
+}
+
+.empty-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
 }
 </style>
