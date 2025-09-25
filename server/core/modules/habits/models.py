@@ -1,8 +1,12 @@
+from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils import timezone
 
+User = get_user_model()
+
 
 class Habit(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="habits")
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)

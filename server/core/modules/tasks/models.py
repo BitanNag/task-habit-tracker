@@ -1,7 +1,12 @@
+from django.contrib.auth import get_user_model
 from django.db import models
+
+User = get_user_model()
 
 
 class Task(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="tasks")
+
     PRIORITY_CHOICES = [
         ("L", "Low"),
         ("M", "Medium"),

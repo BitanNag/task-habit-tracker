@@ -1,13 +1,20 @@
 <script setup lang="ts">
+import { onMounted } from "vue";
 import { storeToRefs } from "pinia";
 import { useUiStore } from "@/stores/uiStore";
+import { useAuthStore } from "@/modules/auth/stores/authStore";
 import Sidebar from "@/components/layout/Sidebar.vue";
 import Header from "@/components/layout/Header.vue";
 import MobileBottomNav from "@/components/layout/MobileBottomNav.vue";
 import AddTaskModal from "@/components/common/AddTaskModal.vue";
 
 const uiStore = useUiStore();
+const authStore = useAuthStore();
 const { isSidebarOpen } = storeToRefs(uiStore);
+
+onMounted(() => {
+  authStore.fetchUser();
+});
 </script>
 
 <template>

@@ -1,12 +1,22 @@
 <script setup lang="ts">
-import { RouterLink } from "vue-router";
+import { RouterLink, useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useUiStore } from "@/stores/uiStore";
+import { useAuthStore } from "@/modules/auth/stores/authStore";
 import { ICONS } from "@/core/icons";
-import BaseButton from "../common/BaseButton.vue"; // 1. Import BaseButton
+import BaseButton from "../common/BaseButton.vue";
 
 const uiStore = useUiStore();
 const { isSidebarOpen } = storeToRefs(uiStore);
+
+const authStore = useAuthStore();
+const { user } = storeToRefs(authStore);
+const router = useRouter();
+
+const handleLogout = () => {
+  authStore.logout();
+  router.push("/login");
+};
 </script>
 
 <template>
@@ -16,7 +26,7 @@ const { isSidebarOpen } = storeToRefs(uiStore);
       <span>TaskHabit</span>
     </div>
 
-    <BaseButton @click="uiStore.openAddTaskModal" variant="accent" class="new-task-btn">
+    <BaseButton @click="uiStore.openTaskModal" variant="accent" class="new-task-btn">
       + New task
     </BaseButton>
 
@@ -40,13 +50,14 @@ const { isSidebarOpen } = storeToRefs(uiStore);
     </nav>
 
     <div class="user-section">
-      <div class="user-profile">
-        <div class="user-avatar">JD</div>
+      <div v-if="user" class="user-profile">
+        <div class="user-avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
         <div>
-          <div class="user-name">John Doe</div>
-          <div class="user-plan">Free Plan</div>
+          <div class="user-name">{{ user.username }}</div>
+          <div class="user-plan">{{ user.email }}</div>
         </div>
       </div>
+      <BaseButton @click="handleLogout" class="logout-btn"> Logout </BaseButton>
     </div>
   </aside>
 </template>
@@ -131,6 +142,9 @@ const { isSidebarOpen } = storeToRefs(uiStore);
   padding-top: 20px;
   border-top: 1px solid #e5e5e5;
   margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .user-profile {
@@ -159,6 +173,11 @@ const { isSidebarOpen } = storeToRefs(uiStore);
 .user-plan {
   font-size: 12px;
   color: #999;
+}
+
+.logout-btn {
+  width: 100%;
+  background-color: #f5f5f5;
 }
 
 @media (max-width: 768px) {

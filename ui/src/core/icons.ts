@@ -13,4 +13,6 @@ export const ICONS = {
   EDIT: "✏️",
   DELETE: "🗑️",
   CLOSE: "❌",
+  EMAIL: "📧",
+  LOCK: "🔒",
 };

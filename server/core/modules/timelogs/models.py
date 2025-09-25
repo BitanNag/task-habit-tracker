@@ -1,8 +1,12 @@
+from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils import timezone
 
+User = get_user_model()
+
 
 class TimeLog(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="timelogs")
     # Used a string 'tasks.Task' to reference the model in another module
     task = models.ForeignKey(
         "core.Task", on_delete=models.CASCADE, related_name="timelogs"
@@ -15,7 +19,6 @@ class TimeLog(models.Model):
         return f"Log for {self.task.title}"
 
     def save(self, *args, **kwargs):
-        # Automatically calculate the duration if end_time is set
         if self.end_time and self.start_time:
             self.duration = self.end_time - self.start_time
         super().save(*args, **kwargs)
