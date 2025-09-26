@@ -48,7 +48,9 @@ onMounted(() => {
 <style scoped>
 .app-layout {
   display: flex;
-  min-height: 100vh;
+  /* Make the layout take up the full viewport height and prevent it from scrolling */
+  height: 100vh;
+  overflow: hidden;
   background-color: #faf9f8;
 }
 
@@ -56,14 +58,20 @@ onMounted(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  /* Prevent this container from creating its own scrollbar */
+  overflow-y: hidden;
   min-width: 0;
 }
 
 .page-content {
   padding: 2rem;
+  /* Allow this specific area to grow and fill the available space */
+  flex: 1;
+  /* Enable a vertical scrollbar ONLY when the content overflows */
+  overflow-y: auto;
 }
 
+/* --- Mobile Menu Styles (unchanged) --- */
 .mobile-menu-toggle {
   display: none;
   position: fixed;
@@ -140,6 +148,19 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
+  .app-layout {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .main-content {
+    overflow: visible;
+  }
+  .page-content {
+    flex: initial;
+    overflow: visible;
+  }
+
   .mobile-menu-toggle {
     display: flex;
     align-items: center;

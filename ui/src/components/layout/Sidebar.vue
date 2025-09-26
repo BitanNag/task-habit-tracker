@@ -31,19 +31,19 @@ const handleLogout = () => {
     </BaseButton>
 
     <nav class="nav-section">
-      <RouterLink to="/" class="nav-item">
+      <RouterLink to="/" class="nav-item" @click="uiStore.closeSidebar">
         <span class="nav-icon">{{ ICONS.DASHBOARD }}</span>
         <span>Dashboard</span>
       </RouterLink>
-      <RouterLink to="/tasks" class="nav-item">
+      <RouterLink to="/tasks" class="nav-item" @click="uiStore.closeSidebar">
         <span class="nav-icon">{{ ICONS.TASKS }}</span>
         <span>My tasks</span>
       </RouterLink>
-      <RouterLink to="/habits" class="nav-item">
+      <RouterLink to="/habits" class="nav-item" @click="uiStore.closeSidebar">
         <span class="nav-icon">{{ ICONS.HABITS }}</span>
         <span>Habits</span>
       </RouterLink>
-      <RouterLink to="/calendar" class="nav-item">
+      <RouterLink to="/calendar" class="nav-item" @click="uiStore.closeSidebar">
         <span class="nav-icon">{{ ICONS.CALENDAR }}</span>
         <span>Calendar</span>
       </RouterLink>
@@ -108,6 +108,7 @@ const handleLogout = () => {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  flex-grow: 1;
 }
 
 .nav-item {
