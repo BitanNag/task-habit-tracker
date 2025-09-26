@@ -6,6 +6,7 @@ User = get_user_model()
 
 
 class TimeLog(models.Model):
+    id = models.BigAutoField(primary_key=True, auto_created=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="timelogs")
     # Used a string 'tasks.Task' to reference the model in another module
     task = models.ForeignKey(

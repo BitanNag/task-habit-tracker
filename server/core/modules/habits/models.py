@@ -6,7 +6,9 @@ User = get_user_model()
 
 
 class Habit(models.Model):
-    # Define choices for the icon field
+    id = models.BigAutoField(primary_key=True, auto_created=True)
+
+    # Define choices
     class IconChoices(models.TextChoices):
         TARGET = "TARGET", "🎯 Target"
         RUN = "RUN", "🏃 Run"
@@ -71,6 +73,7 @@ class Habit(models.Model):
 
 
 class HabitLog(models.Model):
+    id = models.BigAutoField(primary_key=True, auto_created=True)
     # Used a string 'Habit' instead of the class to prevent circular import issues
     habit = models.ForeignKey("Habit", on_delete=models.CASCADE, related_name="logs")
     completion_date = models.DateField(default=timezone.now)

@@ -5,6 +5,7 @@ User = get_user_model()
 
 
 class Task(models.Model):
+    id = models.BigAutoField(primary_key=True, auto_created=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="tasks")
 
     PRIORITY_CHOICES = [
