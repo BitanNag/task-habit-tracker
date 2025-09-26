@@ -41,9 +41,9 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "corsheaders",
-    "allauth",  # ADD THIS
-    "allauth.account",  # ADD THIS
-    "allauth.socialaccount",  # ADD THIS
+    "allauth",
+    "allauth.account",
+    "allauth.socialaccount",
     "dj_rest_auth",
     "dj_rest_auth.registration",
     # Local apps
@@ -162,8 +162,11 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 # Django Allauth Configuration
-ACCOUNT_USER_MODEL_USERNAME_FIELD = "username"
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_USERNAME_REQUIRED = True
-ACCOUNT_AUTHENTICATION_METHOD = "username_email"
-ACCOUNT_EMAIL_VERIFICATION = "none"
+ACCOUNT_USER_MODEL_USERNAME_FIELD = (
+    "username"  # This tells allauth what the username field is
+)
+ACCOUNT_LOGIN_METHODS = [
+    "username",
+    "email",
+]  # This is the new way to define login methods
+ACCOUNT_EMAIL_VERIFICATION = "none"  # For development purposes
