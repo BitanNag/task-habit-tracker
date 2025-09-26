@@ -14,7 +14,7 @@ const isTasksPage = computed(() => route.name === "Tasks");
   <header class="content-header">
     <h1 class="page-title">{{ route.name }}</h1>
     <div class="header-actions">
-      <BaseButton v-if="isTasksPage" variant="primary" @click="uiStore.openAddTaskModal">
+      <BaseButton v-if="isTasksPage" variant="primary" @click="uiStore.openTaskModal">
         + Add Task
       </BaseButton>
       <div v-else class="default-actions">
