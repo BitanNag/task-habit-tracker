@@ -6,7 +6,7 @@ from .models import Habit, HabitLog
 class HabitLogSerializer(serializers.ModelSerializer):
     class Meta:
         model = HabitLog
-        fields = ["id", "completion_date"]
+        fields = ["id", "habit", "completion_date"]
 
 
 class HabitSerializer(serializers.ModelSerializer):
