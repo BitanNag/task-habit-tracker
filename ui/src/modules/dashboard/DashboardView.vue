@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, computed } from "vue";
+import { computed, onMounted } from "vue";
 import { storeToRefs } from "pinia";
 import { useDashboardStore, type DashboardStats } from "./stores/dashboardStore";
 import StatCard from "./components/StatCard.vue";
@@ -36,8 +36,9 @@ onMounted(() => {
 
 <template>
   <div class="dashboard">
-    <div v-if="statsLoading">Loading stats...</div>
-    <div v-else-if="stats" class="stats-grid">
+    <div v-if="!stats && statsLoading" class="loading-message">Loading stats...</div>
+
+    <div v-if="stats" class="stats-grid" :class="{ updating: statsLoading }">
       <StatCard
         v-for="card in statCardsArray"
         :key="card.key"
@@ -62,6 +63,11 @@ onMounted(() => {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
   margin-bottom: 24px;
+  transition: opacity 0.3s ease;
+}
+
+.stats-grid.updating {
+  opacity: 0.6;
 }
 
 .dashboard-grid {
@@ -70,19 +76,25 @@ onMounted(() => {
   gap: 24px;
   margin-bottom: 24px;
 }
+
+.loading-message {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
 @media (max-width: 1024px) {
   .dashboard-grid {
-    grid-template-columns: 1fr; /* Switch to a single column */
+    grid-template-columns: 1fr;
   }
-
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns for stat cards */
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
   .stats-grid {
-    grid-template-columns: 1fr; /* 1 column for stat cards on smallest screens */
+    grid-template-columns: 1fr;
   }
 }
 </style>

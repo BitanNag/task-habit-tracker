@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import apiClient from "@/core/apiClient";
+import { useDashboardStore } from "@/modules/dashboard/stores/dashboardStore";
 
 export interface HabitLog {
   id: number;
@@ -187,6 +188,8 @@ export const useHabitStore = defineStore("habitStore", {
           console.error("Failed to create habit log:", error);
         }
       }
+      const dashboardStore = useDashboardStore();
+      dashboardStore.fetchDashboardStats();
     },
   },
 });
