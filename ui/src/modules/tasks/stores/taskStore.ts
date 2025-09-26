@@ -69,6 +69,36 @@ export const useTaskStore = defineStore("taskStore", {
       });
     },
 
+    upcomingTasks(state): Task[] {
+      const now = new Date();
+      return state.tasks
+        .filter((task) => {
+          // Task must not be completed and have a due date in the future
+          return !task.completed && task.due_date && new Date(task.due_date) >= now;
+        })
+        .sort((a, b) => {
+          // Sort by the soonest due date first
+          if (!a.due_date || !b.due_date) return 0;
+          return new Date(a.due_date).getTime() - new Date(b.due_date).getTime();
+        })
+        .slice(0, 5); // Limit to the next 5 upcoming tasks
+    },
+
+    missedTasks(state): Task[] {
+      const now = new Date();
+      return state.tasks
+        .filter((task) => {
+          // Task must not be completed and have a due date in the past
+          return !task.completed && task.due_date && new Date(task.due_date) < now;
+        })
+        .sort((a, b) => {
+          // Sort by the most recently missed task first
+          if (!a.due_date || !b.due_date) return 0;
+          return new Date(b.due_date).getTime() - new Date(a.due_date).getTime();
+        })
+        .slice(0, 5); // Limit to the last 5 missed tasks
+    },
+
     filteredTasks(state): Task[] {
       return state.tasks.filter((task) => {
         const statusMatch =
