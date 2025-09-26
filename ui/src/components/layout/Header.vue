@@ -3,19 +3,28 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { ICONS } from "@/core/icons";
 import BaseButton from "../common/BaseButton.vue";
-import { useUiStore } from "@/stores/uiStore"; // 1. Import uiStore
+import { useUiStore } from "@/stores/uiStore";
 
 const route = useRoute();
 const uiStore = useUiStore();
+
 const isTasksPage = computed(() => route.name === "Tasks");
+const isHabitsPage = computed(() => route.name === "Habits");
 </script>
 
 <template>
   <header class="content-header">
     <h1 class="page-title">{{ route.name }}</h1>
     <div class="header-actions">
-      <BaseButton v-if="isTasksPage" variant="primary" @click="uiStore.openTaskModal">
+      <BaseButton v-if="isTasksPage" variant="primary" @click="() => uiStore.openTaskModal()">
         + Add Task
+      </BaseButton>
+      <BaseButton
+        v-else-if="isHabitsPage"
+        variant="primary"
+        @click="() => uiStore.openHabitModal()"
+      >
+        + Add Habit
       </BaseButton>
       <div v-else class="default-actions">
         <button class="icon-btn">{{ ICONS.NOTIFICATIONS }}</button>

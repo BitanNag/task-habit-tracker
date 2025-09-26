@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from .modules.habits.views import HabitLogViewSet, HabitViewSet
+from .modules.habits.views import HabitLogViewSet, HabitViewSet, get_habit_choices
 from .modules.tasks.views import TaskViewSet
 from .modules.timelogs.views import TimeLogViewSet
 from .views import dashboard_stats
@@ -17,4 +17,5 @@ router.register(r"time-logs", TimeLogViewSet, basename="timelog")
 urlpatterns = [
     path("", include(router.urls)),
     path("dashboard-stats/", dashboard_stats, name="dashboard-stats"),
+    path("habit-choices/", get_habit_choices, name="habit-choices"),
 ]

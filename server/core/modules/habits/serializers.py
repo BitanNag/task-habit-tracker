@@ -15,4 +15,16 @@ class HabitSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Habit
-        fields = ["id", "title", "description", "created_at", "logs"]
+        fields = [
+            "id",
+            "title",
+            "description",
+            "icon",
+            "frequency",
+            "target_time",
+            "goal_target",
+            "goal_unit",
+            "category",
+            "created_at",
+            "logs",
+        ]

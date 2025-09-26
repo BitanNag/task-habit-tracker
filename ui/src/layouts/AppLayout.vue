@@ -7,6 +7,7 @@ import Sidebar from "@/components/layout/Sidebar.vue";
 import Header from "@/components/layout/Header.vue";
 import MobileBottomNav from "@/components/layout/MobileBottomNav.vue";
 import AddTaskModal from "@/components/common/AddTaskModal.vue";
+import AddHabitModal from "@/modules/habits/components/AddHabitModal.vue";
 
 const uiStore = useUiStore();
 const authStore = useAuthStore();
@@ -40,6 +41,7 @@ onMounted(() => {
     </main>
     <MobileBottomNav />
     <AddTaskModal />
+    <AddHabitModal />
   </div>
 </template>
 

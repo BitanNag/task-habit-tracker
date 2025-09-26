@@ -5,10 +5,11 @@ import { useHabitStore } from "@/modules/habits/stores/habitStore";
 import { ICONS } from "@/core/icons";
 
 const habitStore = useHabitStore();
-const { habits, loading, error, isCompletedToday } = storeToRefs(habitStore);
+const { habits, loading, error, isCompletedToday, habitChoices } = storeToRefs(habitStore);
 
 onMounted(() => {
   habitStore.fetchHabits();
+  habitStore.fetchHabitChoices();
 });
 </script>
 
@@ -22,9 +23,15 @@ onMounted(() => {
     <div v-else-if="error">{{ error }}</div>
     <div v-else-if="habits.length > 0" class="habits-grid">
       <div v-for="habit in habits" :key="habit.id" class="habit-card">
-        <div class="habit-icon">{{ ICONS.HABITS }}</div>
+        <div class="habit-icon">
+          {{ habitChoices ? habitChoices.icons[habit.icon] : ICONS.HABITS }}
+        </div>
         <div class="habit-name">{{ habit.title }}</div>
-        <button class="habit-check-btn" :class="{ completed: isCompletedToday(habit.id) }">
+        <button
+          class="habit-check-btn"
+          :class="{ completed: isCompletedToday(habit.id) }"
+          @click="habitStore.toggleHabitCompletionForToday(habit.id)"
+        >
           {{ isCompletedToday(habit.id) ? "✓ Done" : "Mark Done" }}
         </button>
       </div>
