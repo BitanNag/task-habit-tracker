@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, RouterLink } from "vue-router"; // Import RouterLink
 import { ICONS } from "@/core/icons";
 import BaseButton from "../common/BaseButton.vue";
 import { useUiStore } from "@/stores/uiStore";
@@ -10,6 +10,8 @@ const uiStore = useUiStore();
 
 const isTasksPage = computed(() => route.name === "Tasks");
 const isHabitsPage = computed(() => route.name === "Habits");
+const isSettingsPage = computed(() => route.name === "Settings");
+const isNotificationsPage = computed(() => route.name === "Notifications");
 </script>
 
 <template>
@@ -27,8 +29,12 @@ const isHabitsPage = computed(() => route.name === "Habits");
         + Add Habit
       </BaseButton>
       <div v-else class="default-actions">
-        <button class="icon-btn">{{ ICONS.NOTIFICATIONS }}</button>
-        <RouterLink to="/settings" class="icon-btn">{{ ICONS.SETTINGS }}</RouterLink>
+        <RouterLink v-if="!isNotificationsPage" to="/notifications" class="icon-btn">
+          {{ ICONS.NOTIFICATIONS }}
+        </RouterLink>
+        <RouterLink v-if="!isSettingsPage" to="/settings" class="icon-btn">
+          {{ ICONS.SETTINGS }}
+        </RouterLink>
       </div>
     </div>
   </header>
@@ -76,6 +82,7 @@ const isHabitsPage = computed(() => route.name === "Habits");
   transition: all 0.2s;
   font-size: 1.2em;
   text-decoration: none;
+  color: #4a4a4a; /* Add color for the icon */
 }
 
 .icon-btn:hover {

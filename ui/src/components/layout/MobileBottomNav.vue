@@ -49,7 +49,7 @@ const uiStore = useUiStore();
   flex-direction: column;
   align-items: center;
   padding: 8px;
-  font-size: 11px;
+  font-size: 10px;
   color: #999;
   text-decoration: none;
   transition: all 0.2s;

@@ -143,12 +143,18 @@ onMounted(() => {
   bottom: 0;
   background: rgba(0, 0, 0, 0.3);
   z-index: 999;
+  /* --- Start of Changes --- */
   opacity: 0;
-  transition: opacity 0.3s;
+  visibility: hidden; /* Make it completely non-interactive when hidden */
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+  /* --- End of Changes --- */
 }
 
 .sidebar-overlay.active {
   opacity: 1;
+  visibility: visible; /* Make it visible and interactive when active */
 }
 
 @media (max-width: 768px) {

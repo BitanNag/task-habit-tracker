@@ -26,6 +26,10 @@ const handleLogin = async () => {
 
 <template>
   <div class="login-page-wrapper">
+    <div class="bg-decoration bg-decoration-1"></div>
+    <div class="bg-decoration bg-decoration-2"></div>
+    <div class="bg-decoration bg-decoration-3"></div>
+
     <div class="login-container">
       <div class="logo-section">
         <div class="logo-container">
@@ -84,6 +88,32 @@ const handleLogin = async () => {
 </template>
 
 <style scoped>
+.bg-decoration {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-decoration-1 {
+  width: 300px;
+  height: 300px;
+  top: -150px;
+  right: -100px;
+}
+.bg-decoration-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -100px;
+  left: -50px;
+}
+.bg-decoration-3 {
+  width: 150px;
+  height: 150px;
+  top: 50%;
+  left: -75px;
+}
+
 .login-page-wrapper {
   display: flex;
   align-items: center;
@@ -91,6 +121,8 @@ const handleLogin = async () => {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 20px;
+  position: relative;
+  overflow: hidden;
 }
 .login-container {
   width: 100%;
@@ -99,6 +131,8 @@ const handleLogin = async () => {
   border-radius: 24px;
   padding: 48px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
 }
 .logo-section {
   text-align: center;
