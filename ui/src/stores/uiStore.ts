@@ -8,6 +8,8 @@ interface UiState {
   taskToEdit: Task | null;
   isAddHabitModalOpen: boolean;
   habitToEdit: Habit | null;
+  isUpdatePasswordModalOpen: boolean;
+  isDeleteAccountModalOpen: boolean;
 }
 
 export const useUiStore = defineStore("uiStore", {
@@ -17,6 +19,8 @@ export const useUiStore = defineStore("uiStore", {
     taskToEdit: null,
     isAddHabitModalOpen: false,
     habitToEdit: null,
+    isUpdatePasswordModalOpen: false,
+    isDeleteAccountModalOpen: false,
   }),
   actions: {
     toggleSidebar() {
@@ -40,6 +44,18 @@ export const useUiStore = defineStore("uiStore", {
     closeHabitModal() {
       this.isAddHabitModalOpen = false;
       this.habitToEdit = null;
+    },
+    openUpdatePasswordModal() {
+      this.isUpdatePasswordModalOpen = true;
+    },
+    closeUpdatePasswordModal() {
+      this.isUpdatePasswordModalOpen = false;
+    },
+    openDeleteAccountModal() {
+      this.isDeleteAccountModalOpen = true;
+    },
+    closeDeleteAccountModal() {
+      this.isDeleteAccountModalOpen = false;
     },
   },
 });

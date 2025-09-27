@@ -16,3 +16,9 @@ export interface RegistrationPayload {
   password1: string;
   password2: string;
 }
+
+export interface UpdatePasswordPayload {
+  old_password: string;
+  new_password1: string;
+  new_password2: string;
+}

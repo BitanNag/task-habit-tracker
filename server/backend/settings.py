@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "dj_rest_auth.registration",
     # Local apps
     "core",
+    "core.modules.users",
 ]
 
 # Required by dj-rest-auth for registration features

@@ -9,6 +9,7 @@ import MobileBottomNav from "@/components/layout/MobileBottomNav.vue";
 import AddTaskModal from "@/components/common/AddTaskModal.vue";
 import AddHabitModal from "@/modules/habits/components/AddHabitModal.vue";
 import UpdatePasswordModal from "@/modules/settings/components/UpdatePasswordModal.vue";
+import DeleteAccountModal from "@/modules/settings/components/DeleteAccountModal.vue";
 
 const uiStore = useUiStore();
 const authStore = useAuthStore();
@@ -44,6 +45,7 @@ onMounted(() => {
     <AddTaskModal />
     <AddHabitModal />
     <UpdatePasswordModal />
+    <DeleteAccountModal />
   </div>
 </template>
 

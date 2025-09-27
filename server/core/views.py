@@ -2,13 +2,17 @@ from datetime import datetime, timedelta
 
 from django.db.models import Count, Sum
 from django.db.models.functions import Coalesce, TruncDate
+from django.http import JsonResponse
 from django.utils import timezone
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .modules.habits.models import Habit, HabitLog
+from .modules.habits.serializers import HabitSerializer
 from .modules.tasks.models import Task
+from .modules.tasks.serializers import TaskSerializer
 from .modules.timelogs.models import TimeLog
 
 
@@ -313,3 +317,35 @@ def dashboard_stats(request):
     }
 
     return Response(data)
+
+
+class ExportUserDataView(APIView):
+    """
+    A view to export all of a user's tasks and habits as a JSON file.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, *args, **kwargs):
+        user = request.user
+
+        # Fetch and serialize tasks
+        tasks = Task.objects.filter(user=user)
+        task_serializer = TaskSerializer(tasks, many=True)
+
+        # Fetch and serialize habits (including their logs)
+        habits = Habit.objects.filter(user=user)
+        habit_serializer = HabitSerializer(habits, many=True)
+
+        # Combine the data
+        export_data = {
+            "tasks": task_serializer.data,
+            "habits": habit_serializer.data,
+        }
+
+        # Create a JSON response and set the Content-Disposition header
+        # to trigger a file download in the browser.
+        response = JsonResponse(export_data)
+        response["Content-Disposition"] = 'attachment; filename="taskhabit_data.json"'
+
+        return response

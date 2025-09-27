@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
+import { useRouter } from "vue-router";
 import apiClient from "@/core/apiClient";
-import type { LoginResponse, User, RegistrationPayload } from "../types";
+import type { LoginResponse, User, RegistrationPayload, UpdatePasswordPayload } from "../types"; // Import new type
 
 interface AuthState {
   token: string | null;
@@ -55,6 +56,19 @@ export const useAuthStore = defineStore("authStore", {
         password2,
       };
       await apiClient.post("/auth/registration/", payload);
+    },
+
+    // Add this action
+    async updatePassword(payload: UpdatePasswordPayload): Promise<string> {
+      const response = await apiClient.post<{ detail: string }>("/auth/password/change/", payload);
+      return response.data.detail;
+    },
+
+    async deleteAccount(password: string) {
+      const router = useRouter();
+      await apiClient.post("/delete-account/", { password });
+      this.logout();
+      router.push("/login");
     },
 
     logout() {

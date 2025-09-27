@@ -4,7 +4,9 @@ from rest_framework.routers import DefaultRouter
 from .modules.habits.views import HabitLogViewSet, HabitViewSet, get_habit_choices
 from .modules.tasks.views import TaskViewSet
 from .modules.timelogs.views import TimeLogViewSet
+from .modules.users.views import DeleteAccountView, UserProfileView
 from .views import (
+    ExportUserDataView,
     analytics_charts,
     analytics_stats,
     calendar_events,
@@ -22,6 +24,9 @@ router.register(r"time-logs", TimeLogViewSet, basename="timelog")
 # The API URLs are determined automatically by the router.
 urlpatterns = [
     path("", include(router.urls)),
+    path("user-profile/", UserProfileView.as_view(), name="user-profile"),
+    path("delete-account/", DeleteAccountView.as_view(), name="delete-account"),
+    path("export-data/", ExportUserDataView.as_view(), name="export-data"),
     path("dashboard-stats/", dashboard_stats, name="dashboard-stats"),
     path("analytics-stats/", analytics_stats, name="analytics-stats"),
     path("analytics-charts/", analytics_charts, name="analytics-charts"),
