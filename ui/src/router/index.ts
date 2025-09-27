@@ -6,6 +6,8 @@ import DashboardView from "@/modules/dashboard/DashboardView.vue";
 import TasksView from "@/modules/tasks/TasksView.vue";
 import HabitsView from "@/modules/habits/HabitsView.vue";
 import CalendarView from "@/modules/calendar/CalendarView.vue";
+import AnalyticsView from "@/modules/analytics/AnalyticsView.vue";
+import SettingsView from "@/modules/settings/SettingsView.vue";
 import LoginView from "@/modules/auth/LoginView.vue";
 import RegistrationView from "@/modules/auth/RegistrationView.vue";
 
@@ -44,6 +46,16 @@ const routes = [
         path: "calendar",
         name: "Calendar",
         component: CalendarView,
+      },
+      {
+        path: "analytics",
+        name: "Analytics",
+        component: AnalyticsView,
+      },
+      {
+        path: "settings",
+        name: "Settings",
+        component: SettingsView,
       },
     ],
   },

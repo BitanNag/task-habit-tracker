@@ -28,7 +28,7 @@ const isHabitsPage = computed(() => route.name === "Habits");
       </BaseButton>
       <div v-else class="default-actions">
         <button class="icon-btn">{{ ICONS.NOTIFICATIONS }}</button>
-        <button class="icon-btn">{{ ICONS.SETTINGS }}</button>
+        <RouterLink to="/settings" class="icon-btn">{{ ICONS.SETTINGS }}</RouterLink>
       </div>
     </div>
   </header>
@@ -75,6 +75,7 @@ const isHabitsPage = computed(() => route.name === "Habits");
   justify-content: center;
   transition: all 0.2s;
   font-size: 1.2em;
+  text-decoration: none;
 }
 
 .icon-btn:hover {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
 import { useUiStore } from "@/stores/uiStore";
-import { ICONS } from "@/core/icons";
+import { navLinks } from "@/core/navigation";
 
 const uiStore = useUiStore();
 </script>
@@ -9,21 +9,15 @@ const uiStore = useUiStore();
 <template>
   <nav class="mobile-bottom-nav">
     <div class="mobile-bottom-nav-items">
-      <RouterLink to="/" class="mobile-nav-item" @click="uiStore.closeSidebar">
-        <span class="mobile-nav-item-icon">{{ ICONS.DASHBOARD }}</span>
-        <span>Dashboard</span>
-      </RouterLink>
-      <RouterLink to="/tasks" class="mobile-nav-item" @click="uiStore.closeSidebar">
-        <span class="mobile-nav-item-icon">{{ ICONS.TASKS }}</span>
-        <span>Tasks</span>
-      </RouterLink>
-      <RouterLink to="/habits" class="mobile-nav-item" @click="uiStore.closeSidebar">
-        <span class="mobile-nav-item-icon">{{ ICONS.HABITS }}</span>
-        <span>Habits</span>
-      </RouterLink>
-      <RouterLink to="/calendar" class="mobile-nav-item" @click="uiStore.closeSidebar">
-        <span class="mobile-nav-item-icon">{{ ICONS.CALENDAR }}</span>
-        <span>Calendar</span>
+      <RouterLink
+        v-for="link in navLinks"
+        :key="link.to"
+        :to="link.to"
+        class="mobile-nav-item"
+        @click="uiStore.closeSidebar"
+      >
+        <span class="mobile-nav-item-icon">{{ link.icon }}</span>
+        <span>{{ link.name }}</span>
       </RouterLink>
     </div>
   </nav>
@@ -62,6 +56,13 @@ const uiStore = useUiStore();
   cursor: pointer;
 }
 
+.mobile-nav-item span:last-child {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
+
 .mobile-nav-item.router-link-exact-active {
   color: #667eea;
 }
@@ -73,7 +74,7 @@ const uiStore = useUiStore();
 
 @media (max-width: 768px) {
   .mobile-bottom-nav {
-    display: block; /* Show on mobile */
+    display: block;
   }
 }
 </style>

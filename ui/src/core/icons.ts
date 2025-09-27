@@ -5,6 +5,7 @@ export const ICONS = {
   TASKS: "✓",
   HABITS: "🎯",
   CALENDAR: "📅",
+  ANALYTICS: "📈",
   COMPLETION: "📊",
   STREAK: "🔥",
   PARTY: "🎉",
@@ -15,4 +16,7 @@ export const ICONS = {
   CLOSE: "❌",
   EMAIL: "📧",
   LOCK: "🔒",
+  CHART_LINE: "📊",
+  CHART_PIE: "🥧",
+  CHART_HEATMAP: "📈",
 };

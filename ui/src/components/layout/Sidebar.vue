@@ -3,7 +3,8 @@ import { RouterLink, useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useUiStore } from "@/stores/uiStore";
 import { useAuthStore } from "@/modules/auth/stores/authStore";
-import { ICONS } from "@/core/icons";
+import { navLinks } from "@/core/navigation";
+import { ICONS } from "@/core/icons"; // Import ICONS
 import BaseButton from "../common/BaseButton.vue";
 
 const uiStore = useUiStore();
@@ -31,25 +32,24 @@ const handleLogout = () => {
     </BaseButton>
 
     <nav class="nav-section">
-      <RouterLink to="/" class="nav-item" @click="uiStore.closeSidebar">
-        <span class="nav-icon">{{ ICONS.DASHBOARD }}</span>
-        <span>Dashboard</span>
-      </RouterLink>
-      <RouterLink to="/tasks" class="nav-item" @click="uiStore.closeSidebar">
-        <span class="nav-icon">{{ ICONS.TASKS }}</span>
-        <span>My tasks</span>
-      </RouterLink>
-      <RouterLink to="/habits" class="nav-item" @click="uiStore.closeSidebar">
-        <span class="nav-icon">{{ ICONS.HABITS }}</span>
-        <span>Habits</span>
-      </RouterLink>
-      <RouterLink to="/calendar" class="nav-item" @click="uiStore.closeSidebar">
-        <span class="nav-icon">{{ ICONS.CALENDAR }}</span>
-        <span>Calendar</span>
+      <RouterLink
+        v-for="link in navLinks"
+        :key="link.to"
+        :to="link.to"
+        class="nav-item"
+        @click="uiStore.closeSidebar"
+      >
+        <span class="nav-icon">{{ link.icon }}</span>
+        <span>{{ link.name }}</span>
       </RouterLink>
     </nav>
 
     <div class="user-section">
+      <RouterLink to="/settings" class="nav-item" @click="uiStore.closeSidebar">
+        <span class="nav-icon">{{ ICONS.SETTINGS }}</span>
+        <span>Settings</span>
+      </RouterLink>
+
       <div v-if="user" class="user-profile">
         <div class="user-avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
         <div>
@@ -152,6 +152,8 @@ const handleLogout = () => {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 10px 12px;
+  cursor: default;
 }
 
 .user-avatar {

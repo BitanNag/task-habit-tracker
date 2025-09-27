@@ -1,14 +1,195 @@
 from datetime import datetime, timedelta
 
+from django.db.models import Count, Sum
+from django.db.models.functions import Coalesce, TruncDate
 from django.utils import timezone
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .modules.habits.models import Habit, HabitLog
-
-# Import models from their new locations
 from .modules.tasks.models import Task
+from .modules.timelogs.models import TimeLog
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def habit_heatmap_data(request):
+    """
+    Provides data structured for a calendar-style heatmap of habit completions.
+    """
+    user = request.user
+    # Efficiently fetch habits and their related completion dates
+    habits_with_logs = Habit.objects.filter(user=user).prefetch_related("logs")
+
+    heatmap_data = []
+    for habit in habits_with_logs:
+        completion_dates = [
+            log.completion_date.strftime("%Y-%m-%d")
+            for log in habit.logs.all()  # type: ignore
+        ]
+        heatmap_data.append(
+            {
+                "habit_id": habit.id,
+                "title": habit.title,
+                "completion_dates": completion_dates,
+            }
+        )
+
+    return Response(heatmap_data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def analytics_charts(request):
+    """
+    Provides structured data specifically for the charts on the Analytics page.
+    """
+    user = request.user
+    thirty_days_ago = timezone.now().date() - timedelta(days=29)
+
+    # 1. Data for Task Completion Trend (Line Chart)
+    # Get all completed tasks grouped by day for the last 30 days
+    completed_tasks_by_day = (
+        Task.objects.filter(
+            user=user, completed=True, updated_at__date__gte=thirty_days_ago
+        )
+        .annotate(date=TruncDate("updated_at"))
+        .values("date")
+        .annotate(count=Count("id"))
+        .order_by("date")
+    )
+
+    # Create a dictionary for quick lookups
+    completion_dict = {item["date"]: item["count"] for item in completed_tasks_by_day}
+
+    # Generate labels (last 30 days) and corresponding data
+    line_chart_labels = []
+    line_chart_data = []
+    for i in range(30):
+        day = thirty_days_ago + timedelta(days=i)
+        line_chart_labels.append(day.strftime("%b %d"))
+        line_chart_data.append(completion_dict.get(day, 0))
+
+    # 2. Data for Category Distribution (Pie Chart)
+    category_data = (
+        Task.objects.filter(user=user)
+        .values("category")
+        .annotate(count=Count("category"))
+        .order_by("-count")
+    )
+
+    # Convert category codes to full names for the chart
+    category_map = dict(Task.CATEGORY_CHOICES)
+    pie_chart_labels = [
+        category_map.get(item["category"], "Unknown") for item in category_data
+    ]
+    pie_chart_data = [item["count"] for item in category_data]
+
+    # 3. Data for Habit Performance (Bar Chart) - NOTE: This will be replaced on the frontend
+    habits = (
+        Habit.objects.filter(user=user)
+        .annotate(log_count=Count("logs"))
+        .order_by("-log_count")
+    )
+    bar_chart_labels = [habit.title for habit in habits]
+    bar_chart_data = [habit.log_count for habit in habits]  # type: ignore
+
+    data = {
+        "task_completion_trend": {"labels": line_chart_labels, "data": line_chart_data},
+        "category_distribution": {"labels": pie_chart_labels, "data": pie_chart_data},
+        "habit_performance": {"labels": bar_chart_labels, "data": bar_chart_data},
+    }
+
+    return Response(data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def analytics_stats(request):
+    """
+    An API view to return key statistics for the Analytics page.
+    Calculations are based on the last 30 days of activity.
+    """
+    user = request.user
+    thirty_days_ago = timezone.now() - timedelta(days=30)
+
+    # 1. Tasks Completed (last 30 days)
+    tasks_completed = Task.objects.filter(
+        user=user, completed=True, updated_at__gte=thirty_days_ago
+    ).count()
+
+    # 2. Success Rate (last 30 days)
+    total_tasks_period = Task.objects.filter(
+        user=user, created_at__gte=thirty_days_ago
+    ).count()
+    completed_tasks_period = Task.objects.filter(
+        user=user, completed=True, created_at__gte=thirty_days_ago
+    ).count()
+    success_rate = 0
+    if total_tasks_period > 0:
+        success_rate = round((completed_tasks_period / total_tasks_period) * 100)
+
+    # 3. Best Streak (all time)
+    all_logs = (
+        HabitLog.objects.filter(habit__user=user)
+        .order_by("completion_date")
+        .values_list("completion_date", flat=True)
+        .distinct()
+    )
+
+    best_streak = 0
+    current_streak = 0
+    if all_logs:
+        current_streak = 1
+        best_streak = 1
+        # Iterate through the logs to find the longest consecutive sequence
+        for i in range(1, len(all_logs)):
+            # Check if the current date is exactly one day after the previous one
+            if (all_logs[i] - all_logs[i - 1]).days == 1:
+                current_streak += 1
+            else:
+                # If the streak is broken, reset the current streak
+                current_streak = 1
+            # Update the best streak if the current one is greater
+            if current_streak > best_streak:
+                best_streak = current_streak
+
+    # 4. Daily Average (productive time, last 30 days)
+    total_duration_seconds = (
+        TimeLog.objects.filter(user=user, start_time__gte=thirty_days_ago)
+        .aggregate(total=Coalesce(Sum("duration"), timedelta(0)))
+        .get("total", timedelta(0))
+        .total_seconds()
+    )
+    # To get a daily average, we divide by 30 days.
+    avg_seconds_per_day = total_duration_seconds / 30
+    avg_hours = avg_seconds_per_day / 3600
+    daily_avg_formatted = f"{avg_hours:.1f}h"  # Format to one decimal place
+
+    data = {
+        "tasks_completed": {
+            "value": tasks_completed,
+            "trend": "Last 30 days",
+            "trend_direction": "neutral",
+        },
+        "success_rate": {
+            "value": f"{success_rate}%",
+            "trend": "Last 30 days",
+            "trend_direction": "neutral",
+        },
+        "best_streak": {
+            "value": best_streak,
+            "trend": "All-time record",
+            "trend_direction": "up",
+        },
+        "daily_average": {
+            "value": daily_avg_formatted,
+            "trend": "Productive time",
+            "trend_direction": "neutral",
+        },
+    }
+    return Response(data)
 
 
 @api_view(["GET"])

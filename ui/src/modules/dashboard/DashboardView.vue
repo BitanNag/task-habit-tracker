@@ -2,7 +2,7 @@
 import { computed, onMounted } from "vue";
 import { storeToRefs } from "pinia";
 import { useDashboardStore, type DashboardStats } from "./stores/dashboardStore";
-import StatCard from "./components/StatCard.vue";
+import StatCard from "@/components/common/StatCard.vue";
 import TodaysTasks from "./components/TodaysTasks.vue";
 import TodaysHabits from "./components/TodaysHabits.vue";
 import TimeTracking from "./components/TimeTracking.vue";
