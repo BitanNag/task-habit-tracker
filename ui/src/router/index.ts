@@ -10,6 +10,7 @@ import AnalyticsView from "@/modules/analytics/AnalyticsView.vue";
 import SettingsView from "@/modules/settings/SettingsView.vue";
 import LoginView from "@/modules/auth/LoginView.vue";
 import RegistrationView from "@/modules/auth/RegistrationView.vue";
+import NotificationsView from "@/modules/notifications/NotificationsView.vue";
 
 const routes = [
   {
@@ -56,6 +57,11 @@ const routes = [
         path: "settings",
         name: "Settings",
         component: SettingsView,
+      },
+      {
+        path: "notifications",
+        name: "Notifications",
+        component: NotificationsView,
       },
     ],
   },

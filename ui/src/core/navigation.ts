@@ -6,4 +6,5 @@ export const navLinks = [
   { to: "/habits", icon: ICONS.HABITS, name: "Habits" },
   { to: "/calendar", icon: ICONS.CALENDAR, name: "Calendar" },
   { to: "/analytics", icon: ICONS.ANALYTICS, name: "Analytics" },
+  { to: "/notifications", icon: ICONS.NOTIFICATIONS, name: "Notifications" },
 ];

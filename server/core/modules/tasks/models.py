@@ -31,6 +31,8 @@ class Task(models.Model):
     set_reminder = models.BooleanField(default=False)
     is_recurring = models.BooleanField(default=False)
 
+    reminder_sent = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

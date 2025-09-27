@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     # Local apps
     "core",
     "core.modules.users",
+    "core.modules.notifications",
 ]
 
 # Required by dj-rest-auth for registration features

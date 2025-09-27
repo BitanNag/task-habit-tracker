@@ -2,6 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from .modules.habits.views import HabitLogViewSet, HabitViewSet, get_habit_choices
+from .modules.notifications.views import NotificationViewSet
 from .modules.tasks.views import TaskViewSet
 from .modules.timelogs.views import TimeLogViewSet
 from .modules.users.views import DeleteAccountView, UserProfileView
@@ -20,6 +21,7 @@ router.register(r"tasks", TaskViewSet, basename="task")
 router.register(r"habits", HabitViewSet, basename="habit")
 router.register(r"habit-logs", HabitLogViewSet, basename="habitlog")
 router.register(r"time-logs", TimeLogViewSet, basename="timelog")
+router.register(r"notifications", NotificationViewSet, basename="notification")
 
 # The API URLs are determined automatically by the router.
 urlpatterns = [
